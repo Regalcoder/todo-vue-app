@@ -1,0 +1,73 @@
+/* Design tokens */
+:root{
+	--bg: #f6f7fb;
+	--card: #ffffff;
+	--muted: #717784;
+	--text: #0f1724;
+	--accent: #6366f1; /* indigo-500 */
+	--accent-600: #4f46e5;
+	--danger: #ef4444;
+	--glass: rgba(99,102,241,0.06);
+	--shadow: 0 6px 20px rgba(15,23,36,0.08);
+}
+
+@media (prefers-color-scheme: dark){
+	:root{--bg:#0b1220;--card:#081021;--muted:#9aa3b2;--text:#e6eef8;--accent:#7c83ff;--glass:rgba(255,255,255,0.03);--shadow:0 8px 24px rgba(2,6,23,0.6)}
+}
+
+/* Manual dark theme toggle (overrides prefers-color-scheme when set) */
+[data-theme="dark"]{
+	--bg:#0b1220;--card:#081021;--muted:#9aa3b2;--text:#e6eef8;--accent:#7c83ff;--glass:rgba(255,255,255,0.03);--shadow:0 8px 24px rgba(2,6,23,0.6)
+}
+
+html,body,#app{height:100%}
+body{
+	margin:0;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	line-height:1.5;
+	background:linear-gradient(180deg,var(--bg),#f1f3f9 60%);
+	color:var(--text);
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	transition:background .3s ease,color .2s ease;
+}
+
+/* utility */
+button{cursor:pointer}
+.container{max-width:900px;margin:36px auto;padding:20px}
+
+/* Card */
+.card{
+	background:var(--card);
+	border-radius:12px;
+	box-shadow:var(--shadow);
+	padding:18px;
+	border:1px solid rgba(15,23,36,0.04);
+}
+
+/* Header */
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.app-title{font-weight:700;font-size:20px;display:flex;flex-direction:column}
+.app-title .subtitle{font-size:13px;color:var(--muted);font-weight:500;margin-top:4px}
+.theme-toggle{background:transparent;border:1px solid rgba(15,23,36,0.06);padding:8px 10px;border-radius:10px;color:var(--text);display:inline-flex;align-items:center;gap:8px}
+.theme-toggle:hover{background:var(--glass);transform:translateY(-1px)}
+
+/* Form */
+.add-form{display:flex;gap:10px;margin:12px 0}
+.add-input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(15,23,36,0.06);background:transparent;outline:none;font-size:14px}
+.add-input:focus{box-shadow:0 6px 18px rgba(99,102,241,0.12);border-color:var(--accent-600)}
+.btn{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:none;font-weight:600}
+.btn.secondary{background:transparent;border:1px solid rgba(15,23,36,0.06);color:var(--text)}
+
+/* List */
+.todos{list-style:none;padding:0;margin:0}
+.todo-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(15,23,36,0.04)}
+
+/* small responsive */
+@media (max-width:640px){
+	.container{padding:12px}
+	.app-title{font-size:18px}
+}
+
+/* subtle focus outlines for accessibility */
+:focus{outline:2px solid rgba(99,102,241,0.14);outline-offset:2px}
